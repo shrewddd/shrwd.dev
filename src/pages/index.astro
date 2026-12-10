@@ -1,0 +1,25 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import Page from "@/layouts/Page.astro";
+
+const home = await getEntry("pages", "home");
+if (!home)
+	throw new Error("Missing homepage content at src/content/pages/home.md");
+const { Content } = await render(home);
+const pages = await getCollection("pages", ({ id }) => id !== "home");
+---
+
+<Page {...home.data}>
+	<Content />
+	{pages.length > 0 && (
+		<ul class="mt-4">
+			{pages.map((page) => (
+				<li>
+					<a class="underline" href={`/${page.id}/`}>
+						{page.data.title}
+					</a>
+				</li>
+			))}
+		</ul>
+	)}
+</Page>

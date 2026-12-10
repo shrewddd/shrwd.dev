@@ -1,0 +1,11 @@
+{
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": { "includes": ["**", "!**/package-lock.json"] },
+	"formatter": { "enabled": true },
+	"linter": { "enabled": true, "rules": { "preset": "recommended" } },
+	"css": { "parser": { "tailwindDirectives": true } },
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": { "enabled": true }
+	}
+}
