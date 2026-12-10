@@ -143,3 +143,6 @@
 	--spacing-gutter: clamp(1.25rem, 7vw, 6rem);
 	--container-reading: 65ch;
 }
+.copyable-code pre {
+	@apply mt-0 pt-14;
+}
