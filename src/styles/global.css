@@ -143,6 +143,72 @@
 	--spacing-gutter: clamp(1.25rem, 7vw, 6rem);
 	--container-reading: 65ch;
 }
+
+@layer components {
+	article h1 {
+		@apply mb-4 text-3xl font-semibold tracking-tight;
+	}
+
+	article h1:not(:first-child) {
+		@apply mt-8;
+	}
+
+	article h2 {
+		@apply mt-8 mb-4 text-2xl font-semibold tracking-tight;
+	}
+
+	article h3 {
+		@apply mt-6 mb-3 text-xl font-semibold;
+	}
+
+	article pre {
+		@apply my-6 overflow-x-auto rounded-lg border border-border p-4 text-sm leading-relaxed;
+	}
+
+	article :where(ul, ol) {
+		@apply my-4 space-y-1.5 ps-6;
+	}
+
+	article ul {
+		@apply list-disc;
+	}
+
+	article ol {
+		@apply list-decimal;
+	}
+
+	article li::marker {
+		@apply text-muted-foreground;
+	}
+
+	article li.task-list-item {
+		@apply list-none;
+	}
+
+	article .task-list-item:has(> input[type="checkbox"]) {
+		@apply relative ps-9;
+	}
+
+	article .task-list-item > input[type="checkbox"] {
+		@apply sr-only;
+	}
+
+	article .task-list-item:has(> input[type="checkbox"])::before {
+		content: "[ ]" / "";
+		@apply absolute start-0 whitespace-pre font-mono text-muted-foreground;
+	}
+
+	article .task-list-item:has(> input[type="checkbox"]:checked)::before {
+		content: "[x]" / "";
+		@apply text-foreground;
+	}
+}
+
+article pre.astro-code {
+	/* biome-ignore lint/complexity/noImportantStyles: Override Shiki’s inline background. */
+	background-color: #000 !important;
+}
+
 .copyable-code pre {
 	@apply mt-0 pt-14;
 }
