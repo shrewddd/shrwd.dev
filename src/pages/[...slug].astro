@@ -1,23 +1,27 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { getCollection, render } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
 import Page from "@/layouts/Page.astro";
+import { buildNavigation } from "@/lib/navigation";
 
 export async function getStaticPaths() {
-	const pages = await getCollection("pages", ({ id }) => id !== "home");
-	return pages.map((page) => ({
-		params: { slug: page.id },
-		props: { page },
+	const { routes, navigation } = buildNavigation(await getCollection("pages"));
+	return routes.map(({ page, slug, item }) => ({
+		params: { slug: slug || undefined },
+		props: { page, navigation, currentPath: item.href },
 	}));
 }
 
-interface Props {
-	page: CollectionEntry<"pages">;
-}
-
-const { page } = Astro.props;
-const { Content } = await render(page);
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page, navigation, currentPath } = Astro.props;
+const { Content, headings } = await render(page);
 ---
 
-<Page {...page.data}>
+<Page
+	{...page.data}
+	navigation={navigation}
+	currentPath={currentPath}
+	headings={headings}
+>
 	<Content />
 </Page>

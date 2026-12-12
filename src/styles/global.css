@@ -12,6 +12,7 @@
 	font-display: swap;
 }
 
+@custom-variant no-js (@media (scripting: none));
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -142,9 +143,80 @@
 @theme {
 	--spacing-gutter: clamp(1.25rem, 7vw, 6rem);
 	--container-reading: 65ch;
+	--breakpoint-workspace: 74rem;
+	--spacing-tree: clamp(14rem, 18vw, 17rem);
+	--spacing-tree-gap: clamp(2rem, 5vw, 6rem);
 }
 
 @layer components {
+	.page-tree {
+		@apply hidden workspace:fixed workspace:block overflow-y-auto overscroll-contain;
+		width: var(--spacing-tree);
+		top: var(--spacing-gutter);
+		--reading-start: calc((100% - var(--container-reading)) / 2);
+		left: max(
+			1.25rem,
+			var(--reading-start) -
+			var(--spacing-tree-gap) -
+			var(--spacing-tree)
+		);
+		max-height: calc(100dvh - var(--spacing-gutter) - 2rem);
+		scrollbar-width: thin;
+		@apply no-js:block no-js:max-workspace:mb-8 no-js:max-workspace:w-full no-js:max-workspace:max-h-56;
+	}
+
+	article {
+		@apply wrap-anywhere;
+	}
+
+	article p {
+		@apply my-4 leading-relaxed;
+	}
+
+	article a {
+		@apply underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground;
+	}
+
+	article :where(h4, h5, h6) {
+		@apply mt-5 mb-2 font-semibold;
+	}
+
+	article h4 {
+		@apply text-lg;
+	}
+
+	article h6 {
+		@apply text-sm text-muted-foreground;
+	}
+
+	article :not(pre) > code {
+		@apply rounded-sm bg-muted px-1.5 py-0.5 text-sm;
+	}
+
+	article blockquote {
+		@apply my-6 border-l-2 border-muted-foreground pl-4 text-muted-foreground;
+	}
+
+	article hr {
+		@apply my-8;
+	}
+
+	article img {
+		@apply my-6 h-auto rounded-lg;
+	}
+
+	article table {
+		@apply my-6 block overflow-x-auto whitespace-nowrap text-sm;
+	}
+
+	article :where(th, td) {
+		@apply border-b px-4 py-2;
+	}
+
+	article li :where(ul, ol) {
+		@apply my-1.5;
+	}
+
 	article h1 {
 		@apply mb-4 text-3xl font-semibold tracking-tight;
 	}
@@ -206,7 +278,7 @@
 
 article pre.astro-code {
 	/* biome-ignore lint/complexity/noImportantStyles: Override Shiki’s inline background. */
-	background-color: #000 !important;
+	background-color: var(--background) !important;
 }
 
 .copyable-code pre {
