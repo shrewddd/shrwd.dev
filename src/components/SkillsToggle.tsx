@@ -17,16 +17,21 @@ export function SkillsToggle({
 		const list = document.getElementById(controls);
 		if (!list) return;
 
-		const rows = list.querySelectorAll<HTMLElement>("dd > div");
+		// Measure the natural height inside each animated wrapper, including row spacing.
+		const rows = list.querySelectorAll<HTMLElement>("dl");
 		const observer = new ResizeObserver((entries) => {
-			for (const { target, contentRect } of entries) {
+			for (const { target, borderBoxSize } of entries) {
 				target.parentElement?.style.setProperty(
 					"--row-height",
-					`${contentRect.height}px`,
+					`${borderBoxSize[0].blockSize}px`,
 				);
 			}
 		});
-		for (const row of rows) observer.observe(row);
+		for (const row of rows) {
+			if (!row.offsetHeight)
+				row.parentElement?.style.setProperty("--row-height", "0px");
+			observer.observe(row, { box: "border-box" });
+		}
 		return () => {
 			observer.disconnect();
 			for (const row of rows)

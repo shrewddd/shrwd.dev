@@ -3,6 +3,9 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
+@source "../components";
+@source "../content";
+
 @font-face {
 	font-family: "JetBrains Mono Nerd Font";
 	src: url("../assets/fonts/JetBrainsMonoNerdFontMono-Regular.woff2")
@@ -143,11 +146,17 @@
 @theme {
 	--spacing-gutter: clamp(1.25rem, 7vw, 6rem);
 	--container-reading: 65ch;
+	--spacing-reading-start: max(
+		var(--spacing-gutter),
+		(100% - var(--container-reading)) /
+		2
+	);
 	--container-skills: 50rem;
+	--container-skills-compact: 19.25rem;
 	--duration-skills-resize: 400ms;
 	--duration-skills-reveal: 200ms;
 	--duration-skills-fade: 150ms;
-	--ease-skills: cubic-bezier(0.25, 0.8, 0.3, 1);
+	--ease-skills: cubic-bezier(0.35, 0, 0.25, 1);
 	--text-banner: min(5vw, 2.5rem);
 	--breakpoint-workspace: 74rem;
 	--spacing-tree: clamp(14rem, 18vw, 17rem);
@@ -156,17 +165,17 @@
 
 @layer components {
 	.page-tree {
-		@apply hidden workspace:fixed workspace:block overflow-y-auto overscroll-contain;
+		@apply hidden workspace:sticky workspace:block workspace:col-start-1 workspace:row-start-1 workspace:self-start overflow-y-auto overscroll-contain;
 		width: var(--spacing-tree);
 		top: var(--spacing-gutter);
-		--reading-start: calc((100% - var(--container-reading)) / 2);
-		left: max(
+		--tree-offset: max(
 			1.25rem,
-			var(--reading-start) -
+			var(--spacing-reading-start) -
 			var(--spacing-tree-gap) -
 			var(--spacing-tree)
 		);
-		max-height: calc(100dvh - var(--spacing-gutter) - 2rem);
+		@apply workspace:ml-(--tree-offset);
+		max-height: calc(100dvh - 2 * var(--spacing-gutter));
 		scrollbar-width: thin;
 		@apply no-js:block no-js:max-workspace:mb-8 no-js:max-workspace:w-full no-js:max-workspace:max-h-56;
 	}
@@ -207,8 +216,21 @@
 		@apply my-8;
 	}
 
-	article img {
+	article img,
+	article video {
 		@apply my-6 h-auto rounded-lg;
+	}
+
+	.social-links ul {
+		@apply list-none space-y-3 ps-0;
+	}
+
+	.social-links a {
+		@apply inline-flex items-center gap-3 no-underline hover:underline;
+	}
+
+	.social-links img {
+		@apply my-0 size-4 rounded-none;
 	}
 
 	article table {

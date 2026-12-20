@@ -47,29 +47,34 @@ paths.set("OpenAPI", icons.siOpenapiinitiative.path);
 ---
 
 <div class:list={["skills mb-9", Heading !== "h1" && "mt-8"]}>
-	<div class="mb-6 flex items-center justify-between gap-4">
+	<div class="mb-1 flex items-center justify-between gap-4">
 		<Heading class="my-0 text-xl font-normal tracking-normal">{title}</Heading>
-		{groups.some(({ more }) => more.length) && (
+		{groups.some(({ more, expandedOnly }) => expandedOnly || more.length) && (
 			<SkillsToggle client:load controls={id} initiallyExpanded={expanded} />
 		)}
 	</div>
-	<dl id={id} class="@container grid gap-5 text-sm">
-		{groups.map(({ category, items, more }) => (
-			<div class="grid gap-2 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4">
-				<dt class="text-muted-foreground">{category}</dt>
-				<dd>
-					<div class="flex flex-wrap gap-x-2 gap-y-2.5 @max-3xs:flex-col @3xs:@max-xs:grid @3xs:@max-xs:grid-cols-2 sm:gap-x-3">
+	<div id={id} class="@container text-sm">
+		{groups.map(({ category, items, more, expandedOnly }) => (
+			<div class="skill-row">
+				<dl
+					data-extra={expandedOnly || undefined}
+					class="grid grid-cols-[9.5ch_minmax(0,1fr)] gap-3 pt-5 @max-skills-compact:text-xs sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4"
+				>
+					<dt class="text-muted-foreground">{category}</dt>
+					<dd class="flex flex-wrap gap-2 sm:gap-x-3 sm:gap-y-2.5">
 						{[...items, ...more].map((name, index) => {
 							const path = customIcons.has(name) ? undefined : paths.get(name);
 							const Icon = customIcons.get(name) ?? CodeXml;
 							return (
 								<span
-									data-extra={index >= items.length || undefined}
-									class="group inline-flex flex-none items-center gap-1 whitespace-nowrap text-foreground/70 hover:text-foreground motion-safe:transition-colors"
+									data-extra={
+										(!expandedOnly && index >= items.length) || undefined
+									}
+									class="group inline-flex max-w-full flex-none items-center gap-1 text-foreground/70 hover:text-foreground motion-safe:transition-colors"
 								>
 									<span
 										aria-hidden="true"
-										class="size-4 text-foreground/50 group-hover:text-foreground/80 motion-safe:transition-colors"
+										class="size-4 shrink-0 text-foreground/50 group-hover:text-foreground/80 motion-safe:transition-colors @max-skills-compact:size-3.5"
 									>
 										{path ? (
 											<svg
@@ -92,11 +97,11 @@ paths.set("OpenAPI", icons.siOpenapiinitiative.path);
 								</span>
 							);
 						})}
-					</div>
-				</dd>
+					</dd>
+				</dl>
 			</div>
 		))}
-	</dl>
+	</div>
 </div>
 
 <style>
@@ -110,7 +115,7 @@ paths.set("OpenAPI", icons.siOpenapiinitiative.path);
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-	dd {
+	.skill-row {
 		overflow: clip;
 		height: var(--row-height, auto);
 		transition: height var(--duration-skills-resize) var(--ease-skills);

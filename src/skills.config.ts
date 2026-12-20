@@ -27,14 +27,22 @@ export const defaultSkills = [
 	},
 	{
 		category: "Workflow",
+		expandedOnly: true,
 		items: ["Neovim", "T3 Code", "GitHub", "Linear"],
 		more: ["Codex", "Claude Code"],
 	},
 	{
 		category: "Learning",
+		expandedOnly: true,
 		items: ["C++", "OCaml", "Swift"],
 	},
 ] as const satisfies SkillSet;
+
+// About shows every category but still lets readers expand individual skills.
+export const aboutSkills = defaultSkills.map((group) => ({
+	...group,
+	expandedOnly: false,
+})) satisfies SkillSet;
 
 export const rootSkills = [
 	{
