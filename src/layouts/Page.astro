@@ -12,9 +12,11 @@ interface Props {
 	navigation: NavItem[];
 	currentPath: string;
 	headings: MarkdownHeading[];
+	showTitle: boolean;
 }
 
-const { title, description, navigation, currentPath, headings } = Astro.props;
+const { title, description, navigation, currentPath, headings, showTitle } =
+	Astro.props;
 const chapters = headings.filter(({ depth }) => depth === 2);
 ---
 
@@ -37,7 +39,7 @@ const chapters = headings.filter(({ depth }) => depth === 2);
 		/>
 		<main id="content" tabindex="-1" class="mx-auto max-w-reading outline-none">
 			<article>
-				<h1>{title}</h1>
+				{showTitle && <h1>{title}</h1>}
 				{chapters.length >= 4 && (
 					<details class="mb-6 text-sm text-muted-foreground">
 						<summary class="cursor-pointer hover:text-foreground">

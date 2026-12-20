@@ -39,12 +39,13 @@ export function buildNavigation(pages: Page[]) {
 
 	const home = bySlug.get("");
 	if (!home) throw new Error("Missing homepage at src/content/pages/index.md");
-	for (const { slug, parent, item } of routes) {
+	for (const { slug, parent, item, page } of routes) {
 		if (!slug) continue;
-		const folder = bySlug.get(parent);
+		const sidebarParent = page.data.sidebarParent ?? parent;
+		const folder = bySlug.get(sidebarParent);
 		if (!folder?.isIndex)
 			throw new Error(
-				`Missing index.md or index.mdx in ${parent}/ for ${item.href}`,
+				`Missing index.md or index.mdx in ${sidebarParent}/ for ${item.href}`,
 			);
 		folder.item.children.push(item);
 	}

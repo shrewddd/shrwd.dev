@@ -1,0 +1,132 @@
+---
+import { CodeXml, Database } from "lucide-react";
+import * as icons from "simple-icons";
+import { SkillsToggle } from "@/components/SkillsToggle";
+import Codex from "@/icons/codex.svg";
+import Express from "@/icons/express.svg";
+import S3 from "@/icons/s3.svg";
+import SwiftUI from "@/icons/swiftui.svg";
+import T3Code from "@/icons/t3.svg";
+import { type SkillSet, skillSetSchema } from "@/lib/skills";
+import { defaultSkills } from "@/skills.config";
+
+interface Props {
+	title?: string;
+	heading?: "h1" | "h2" | "h3";
+	id?: string;
+	skills?: SkillSet;
+	categories?: readonly string[];
+	expanded?: boolean;
+}
+
+const {
+	title = "Skills",
+	heading: Heading = "h2",
+	id = `skills-${crypto.randomUUID()}`,
+	skills = defaultSkills,
+	categories,
+	expanded = false,
+} = Astro.props;
+const groups = skillSetSchema
+	.parse(skills)
+	.filter(({ category }) => !categories || categories.includes(category));
+if (!groups.length) return null;
+
+const customIcons = new Map<string, typeof Codex | typeof Database>([
+	["AWS S3", S3],
+	["Codex", Codex],
+	["Express", Express],
+	["SQL", Database],
+	["SwiftUI", SwiftUI],
+	["T3 Code", T3Code],
+]);
+const paths = new Map(
+	Object.values(icons).map(({ title, path }) => [title, path]),
+);
+paths.set("OpenAPI", icons.siOpenapiinitiative.path);
+---
+
+<div class:list={["skills mb-9", Heading !== "h1" && "mt-8"]}>
+	<div class="mb-6 flex items-center justify-between gap-4">
+		<Heading class="my-0 text-xl font-normal tracking-normal">{title}</Heading>
+		{groups.some(({ more }) => more.length) && (
+			<SkillsToggle client:load controls={id} initiallyExpanded={expanded} />
+		)}
+	</div>
+	<dl id={id} class="@container grid gap-5 text-sm">
+		{groups.map(({ category, items, more }) => (
+			<div class="grid gap-2 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4">
+				<dt class="text-muted-foreground">{category}</dt>
+				<dd>
+					<div class="flex flex-wrap gap-x-2 gap-y-2.5 @max-3xs:flex-col @3xs:@max-xs:grid @3xs:@max-xs:grid-cols-2 sm:gap-x-3">
+						{[...items, ...more].map((name, index) => {
+							const path = customIcons.has(name) ? undefined : paths.get(name);
+							const Icon = customIcons.get(name) ?? CodeXml;
+							return (
+								<span
+									data-extra={index >= items.length || undefined}
+									class="group inline-flex flex-none items-center gap-1 whitespace-nowrap text-foreground/70 hover:text-foreground motion-safe:transition-colors"
+								>
+									<span
+										aria-hidden="true"
+										class="size-4 text-foreground/50 group-hover:text-foreground/80 motion-safe:transition-colors"
+									>
+										{path ? (
+											<svg
+												aria-hidden="true"
+												viewBox="0 0 24 24"
+												fill="currentColor"
+											>
+												<path d={path} />
+											</svg>
+										) : name === "C#" ? (
+											<span class="grid size-full place-content-center font-mono text-2xl leading-none">
+												{/* JetBrains Mono Nerd Font — dev-csharp */}
+												{"\uE7B2"}
+											</span>
+										) : (
+											<Icon width="100%" height="100%" />
+										)}
+									</span>
+									{name}
+								</span>
+							);
+						})}
+					</div>
+				</dd>
+			</div>
+		))}
+	</dl>
+</div>
+
+<style>
+@media (scripting: enabled) {
+	.skills:has(:global([aria-expanded="false"])) [data-extra] {
+		display: none;
+		opacity: 0;
+		transition-delay: 0s;
+		transition-duration: var(--duration-skills-fade);
+	}
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	dd {
+		overflow: clip;
+		height: var(--row-height, auto);
+		transition: height var(--duration-skills-resize) var(--ease-skills);
+	}
+
+	[data-extra] {
+		transition:
+			opacity var(--duration-skills-reveal) ease-out var(--duration-skills-fade),
+			display var(--duration-skills-fade) allow-discrete,
+			color var(--duration-skills-fade);
+	}
+
+	@starting-style {
+		[data-extra] {
+			opacity: 0;
+		}
+	}
+}
+</style>

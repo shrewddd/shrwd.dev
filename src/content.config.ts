@@ -14,6 +14,8 @@ export const collections = {
 			title: z.string().trim().min(1),
 			description: z.string().trim().min(1),
 			order: z.number().optional(),
+			sidebarParent: z.string().optional(),
+			showTitle: z.boolean().default(true),
 		}),
 	}),
 };

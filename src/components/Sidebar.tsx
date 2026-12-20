@@ -15,11 +15,12 @@ interface SidebarProps {
 	currentPath: string;
 }
 
-function activeBranches(items: NavItem[], path: string): string[] {
-	const branch = items.find(
-		(item) => item.children.length && path.startsWith(item.href),
-	);
-	return branch ? [branch.href, ...activeBranches(branch.children, path)] : [];
+function activeBranches(items: NavItem[], path: string): string[] | undefined {
+	for (const item of items) {
+		if (item.href === path) return item.children.length ? [item.href] : [];
+		const nested = activeBranches(item.children, path);
+		if (nested) return [item.href, ...nested];
+	}
 }
 
 export function Sidebar({ items, currentPath }: SidebarProps) {
@@ -32,7 +33,7 @@ export function Sidebar({ items, currentPath }: SidebarProps) {
 		setOpen(false);
 		setExpanded(
 			(previous) =>
-				new Set([...previous, ...activeBranches(items, currentPath)]),
+				new Set([...previous, ...(activeBranches(items, currentPath) ?? [])]),
 		);
 	}, [items, currentPath]);
 
