@@ -143,6 +143,7 @@
 @theme {
 	--spacing-gutter: clamp(1.25rem, 7vw, 6rem);
 	--container-reading: 65ch;
+	--text-banner: min(5vw, 2.5rem);
 	--breakpoint-workspace: 74rem;
 	--spacing-tree: clamp(14rem, 18vw, 17rem);
 	--spacing-tree-gap: clamp(2rem, 5vw, 6rem);
