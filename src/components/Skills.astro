@@ -46,9 +46,9 @@ const paths = new Map(
 paths.set("OpenAPI", icons.siOpenapiinitiative.path);
 ---
 
-<div class:list={["skills mb-9", Heading !== "h1" && "mt-8"]}>
-	<div class="mb-1 flex items-center justify-between gap-4">
-		<Heading class="my-0 text-xl font-normal tracking-normal">{title}</Heading>
+<div class="skills">
+	<div class="article-heading">
+		<Heading>{title}</Heading>
 		{groups.some(({ more, expandedOnly }) => expandedOnly || more.length) && (
 			<SkillsToggle client:load controls={id} initiallyExpanded={expanded} />
 		)}
@@ -58,7 +58,7 @@ paths.set("OpenAPI", icons.siOpenapiinitiative.path);
 			<div class="skill-row">
 				<dl
 					data-extra={expandedOnly || undefined}
-					class="grid grid-cols-[9.5ch_minmax(0,1fr)] gap-3 pt-5 @max-skills-compact:text-xs sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4"
+					class="grid grid-cols-[9.5ch_minmax(0,1fr)] gap-3 @max-skills-compact:text-xs sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4"
 				>
 					<dt class="text-muted-foreground">{category}</dt>
 					<dd class="flex flex-wrap gap-2 sm:gap-x-3 sm:gap-y-2.5">

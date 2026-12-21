@@ -157,6 +157,22 @@
 	--duration-skills-reveal: 200ms;
 	--duration-skills-fade: 150ms;
 	--ease-skills: cubic-bezier(0.35, 0, 0.25, 1);
+	--text-title: 1.875rem;
+	--text-title--line-height: 1.2;
+	--text-section: 1.5rem;
+	--text-section--line-height: 1.3333;
+	--text-subheading: 1.25rem;
+	--text-subheading--line-height: 1.4;
+	--text-minor: 1.125rem;
+	--text-minor--line-height: 1.5556;
+	--text-base: 1rem;
+	--text-base--line-height: 1.625;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.4286;
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1.3333;
+	--text-code: 0.875rem;
+	--text-code--line-height: 1.5714;
 	--text-banner: min(5vw, 2.5rem);
 	--breakpoint-workspace: 74rem;
 	--spacing-tree: clamp(14rem, 18vw, 17rem);
@@ -181,27 +197,74 @@
 	}
 
 	article {
-		@apply wrap-anywhere;
+		@apply wrap-anywhere text-base;
 	}
 
 	article p {
-		@apply my-4 leading-relaxed;
+		@apply my-4;
 	}
 
 	article a {
 		@apply underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-foreground;
 	}
 
-	article :where(h4, h5, h6) {
-		@apply mt-5 mb-2 font-semibold;
+	/* A heading with adjacent controls shares the same margins as a plain heading. */
+	.article-heading {
+		@apply flex items-center justify-between gap-4;
+	}
+
+	article :where(h1, h2, h3, h4, h5, h6),
+	.page-title {
+		@apply font-semibold;
+	}
+
+	article h1,
+	.page-title {
+		@apply text-title tracking-tight;
+	}
+
+	article h2 {
+		@apply text-section tracking-tight;
+	}
+
+	article h3 {
+		@apply text-subheading;
 	}
 
 	article h4 {
-		@apply text-lg;
+		@apply text-minor;
 	}
 
 	article h6 {
 		@apply text-sm text-muted-foreground;
+	}
+
+	article :is(h1, h2, .article-heading:has(> :is(h1, h2))) {
+		@apply mt-8 mb-4;
+	}
+
+	article > h1:first-child {
+		@apply mt-0;
+	}
+
+	article :is(h3, .article-heading:has(> h3)) {
+		@apply mt-6 mb-3;
+	}
+
+	article .article-heading > :is(h1, h2, h3) {
+		@apply my-0;
+	}
+
+	article :where(h4, h5, h6) {
+		@apply mt-5 mb-2;
+	}
+
+	.skills .skill-row + .skill-row > dl {
+		@apply pt-5;
+	}
+
+	article figcaption {
+		@apply mt-3 text-xs text-muted-foreground;
 	}
 
 	article :not(pre) > code {
@@ -245,24 +308,8 @@
 		@apply my-1.5;
 	}
 
-	article h1 {
-		@apply mb-4 text-3xl font-semibold tracking-tight;
-	}
-
-	article h1:not(:first-child) {
-		@apply mt-8;
-	}
-
-	article h2 {
-		@apply mt-8 mb-4 text-2xl font-semibold tracking-tight;
-	}
-
-	article h3 {
-		@apply mt-6 mb-3 text-xl font-semibold;
-	}
-
 	article pre {
-		@apply my-6 overflow-x-auto rounded-lg border border-border p-4 text-sm leading-relaxed;
+		@apply my-6 overflow-x-auto rounded-lg border border-border p-4 text-code;
 	}
 
 	article :where(ul, ol) {

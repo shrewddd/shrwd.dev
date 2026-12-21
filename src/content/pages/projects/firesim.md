@@ -1,4 +1,5 @@
 ---
+
 title: "FireSim"
 description: "Looking for critical percolation in OCaml."
 ---
