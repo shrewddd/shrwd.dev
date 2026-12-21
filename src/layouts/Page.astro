@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import type { MarkdownHeading } from "astro";
 import CodeCopy from "@/components/CodeCopy.astro";
+import Footer from "@/components/Footer.astro";
 import { Sidebar } from "@/components/Sidebar";
 import type { NavItem } from "@/lib/navigation";
 
@@ -29,34 +30,47 @@ const chapters = headings.filter(({ depth }) => depth === 2);
 		<title>{title} · shrwd.dev</title>
 		<ClientRouter fallback="swap" />
 	</head>
-	<body class="p-gutter">
-		<a href="#content" class="sr-only focus:not-sr-only">Skip to content</a>
-		<Sidebar
-			client:load
-			transition:persist
-			items={navigation}
-			currentPath={currentPath}
-		/>
-		<main id="content" tabindex="-1" class="mx-auto max-w-reading outline-none">
-			<article>
-				{showTitle && <h1>{title}</h1>}
-				{chapters.length >= 4 && (
-					<details class="mb-6 text-sm text-muted-foreground">
-						<summary class="cursor-pointer hover:text-foreground">
-							On this page
-						</summary>
-						<ol>
-							{chapters.map(({ slug, text }) => (
-								<li>
-									<a href={`#${slug}`}>{text}</a>
-								</li>
-							))}
-						</ol>
-					</details>
-				)}
-				<slot />
-			</article>
-		</main>
+	<body class="flex min-h-svh flex-col">
+		<div
+			class="flex flex-1 flex-col pt-gutter max-workspace:px-gutter workspace:grid workspace:grid-cols-1"
+		>
+			<a
+				href="#content"
+				class="sr-only focus:not-sr-only workspace:focus:absolute workspace:focus:left-gutter workspace:focus:top-4"
+				>Skip to content</a
+			>
+			<Sidebar
+				client:load
+				transition:persist
+				items={navigation}
+				currentPath={currentPath}
+			/>
+			<main
+				id="content"
+				tabindex="-1"
+				class="mx-auto w-full max-w-reading outline-none workspace:col-start-1 workspace:row-start-1"
+			>
+				<article>
+					{showTitle && <h1>{title}</h1>}
+					{chapters.length >= 4 && (
+						<details class="mb-6 text-sm text-muted-foreground">
+							<summary class="cursor-pointer hover:text-foreground">
+								On this page
+							</summary>
+							<ol>
+								{chapters.map(({ slug, text }) => (
+									<li>
+										<a href={`#${slug}`}>{text}</a>
+									</li>
+								))}
+							</ol>
+						</details>
+					)}
+					<slot />
+				</article>
+			</main>
+		</div>
+		<Footer />
 		<CodeCopy />
 	</body>
 </html>
