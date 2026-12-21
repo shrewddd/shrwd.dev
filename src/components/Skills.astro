@@ -108,23 +108,14 @@ paths.set("OpenAPI", icons.siOpenapiinitiative.path);
 @media (scripting: enabled) {
 	.skills:has(:global([aria-expanded="false"])) [data-extra] {
 		display: none;
-		opacity: 0;
-		transition-delay: 0s;
-		transition-duration: var(--duration-skills-fade);
 	}
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-	.skill-row {
-		overflow: clip;
-		height: var(--row-height, auto);
-		transition: height var(--duration-skills-resize) var(--ease-skills);
-	}
-
 	[data-extra] {
 		transition:
-			opacity var(--duration-skills-reveal) ease-out var(--duration-skills-fade),
-			display var(--duration-skills-fade) allow-discrete,
+			opacity var(--duration-skills-reveal) ease-out
+			calc(var(--duration-skills-resize) - var(--duration-skills-reveal)),
 			color var(--duration-skills-fade);
 	}
 
